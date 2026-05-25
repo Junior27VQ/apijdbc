@@ -24,5 +24,6 @@ public class Conexion {
 			throw new RuntimeException("Error de conexion", e);
 		}
 	}
+	
 
 }

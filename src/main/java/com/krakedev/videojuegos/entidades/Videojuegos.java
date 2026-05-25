@@ -63,6 +63,5 @@ public class Videojuegos {
 		return "Videojuegos [codigo=" + codigo + ", nombre=" + nombre + ", plataforma=" + plataforma + ", precio="
 				+ precio + ", disponible=" + disponible + ", genero=" + genero + "]";
 	}
-	
 
 }
