@@ -46,7 +46,7 @@ public class Videojuegos {
 	public void setPrecio(BigDecimal precio) {
 		this.precio = precio;
 	}
-	public boolean isDisponible() {
+	public boolean getDisponible() {
 		return disponible;
 	}
 	public void setDisponible(boolean disponible) {
