@@ -18,16 +18,16 @@ public class ServicioVideojuegoJdbc {
 		return VideojuegoJdbc.listar();
 	}
 	
-	public Videojuegos buscar(String cedula) {
-		return VideojuegoJdbc.buscar(cedula);
+	public Videojuegos buscar(String codigo) {
+		return VideojuegoJdbc.buscar(codigo);
 	}
 	
-	public Videojuegos actualizar(String cedula,Videojuegos juegos) {
-		return VideojuegoJdbc.actualizar(juegos);
+	public Videojuegos actualizar(String codigo,Videojuegos juegos) {
+		return VideojuegoJdbc.actualizar(codigo,juegos);
 	}
 	
-	public boolean eliminar(String cedula) {	
-		return VideojuegoJdbc.eliminar(cedula);
+	public boolean eliminar(String codigo) {	
+		return VideojuegoJdbc.eliminar(codigo);
 	}
 
 }

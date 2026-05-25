@@ -38,7 +38,7 @@ public class VideojuegoJdbc {
 			vj = new Videojuegos(juegos.getCodigo(), juegos.getNombre(), juegos.getPlataforma(), juegos.getPrecio(),
 					juegos.getDisponible(), juegos.getGenero());
 			int filas = ps.executeUpdate();
-			log.info("Vehiculo insertado: " + filas);
+			log.info("Videojuegos insertado: " + filas);
 		} catch (Exception e) {
 			log.error("Error de conexion" + e.getMessage());
 			throw new RuntimeException("Error al insertar: "+e.getMessage());
@@ -104,6 +104,7 @@ public class VideojuegoJdbc {
 			rs=ps.executeQuery();
 			if(rs.next()) {
 				vj = new Videojuegos(rs.getString("codigo"),rs.getString("nombre"),rs.getString("plataforma"),rs.getBigDecimal("precio"),rs.getBoolean("disponible"),rs.getString("genero"));
+				log.info(vj.toString());
 			}
 			
 		}catch(Exception e) {
@@ -119,7 +120,7 @@ public class VideojuegoJdbc {
 		return vj;
 		
 	};
-	public static Videojuegos actualizar(Videojuegos juegos) {
+	public static Videojuegos actualizar(String codigo,Videojuegos juegos) {
 		Connection con = null;
 		PreparedStatement ps = null;
 		Videojuegos vj = null;
@@ -136,13 +137,13 @@ public class VideojuegoJdbc {
 			ps.setBigDecimal(3, juegos.getPrecio());
 			ps.setBoolean(4, juegos.getDisponible());
 			ps.setString(5, juegos.getGenero());
-			ps.setString(6, juegos.getCodigo());
+			ps.setString(6, codigo);
 
-			vj = new Videojuegos(juegos.getCodigo(), juegos.getNombre(), juegos.getPlataforma(), juegos.getPrecio(),
+			vj = new Videojuegos(codigo, juegos.getNombre(), juegos.getPlataforma(), juegos.getPrecio(),
 					juegos.getDisponible(), juegos.getGenero());
 			
 			int filas = ps.executeUpdate();
-			log.info("Filas actualizadas: " + filas);
+			log.info("Videojuegos actualizados: " + filas);
 
 		} catch (Exception e) {
 			log.error("Error al actualizar videojuegos" + e.getMessage());
