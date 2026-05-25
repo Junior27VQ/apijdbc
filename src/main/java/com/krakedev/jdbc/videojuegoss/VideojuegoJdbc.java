@@ -16,7 +16,7 @@ import com.krakedev.videojuegos.entidades.Videojuegos;
 public class VideojuegoJdbc {
 	private static final Logger log = LogManager.getLogger(VideojuegoJdbc.class);
 
-	public static Videojuegos insert(Videojuegos juegos) throws SQLException {
+	public static Videojuegos insert(Videojuegos juegos) {
 		Connection con = null;
 		PreparedStatement ps = null;
 		String sql = """
@@ -43,7 +43,12 @@ public class VideojuegoJdbc {
 			log.error("Error de conexion" + e.getMessage());
 			throw new RuntimeException("Error al insertar: "+e.getMessage());
 		} finally {
-			con.close();
+			try {
+				con.close();
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 		}
 		return vj;
 	};
